@@ -4,14 +4,20 @@ import Header from "../components/layout/Header.tsx";
 import {impressumFacts, impressumHeader} from "../data/ImpressumData.ts";
 import SectionFacts from "../components/sub/SectionFacts.tsx";
 import {getMoinEmail, getMoinMailto} from "../utils/email.ts";
+import {usePageMeta} from "../hooks/usePageMeta.ts";
 
 export default function Impressum() {
+    usePageMeta({
+        title: impressumHeader.title,
+        description: impressumHeader.description,
+        path: "/impressum",
+    });
+
     return (
         <PageTransition>
             <Header
                 tagline={impressumHeader.tagline}
                 title={impressumHeader.title}
-                description={impressumHeader.description}
             />
             <section>
 

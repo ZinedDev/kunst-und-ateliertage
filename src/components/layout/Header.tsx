@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 interface HeaderProps {
     tagline?: string | null;
     title?: string | null;
-    description?: string | null;
     taglineClassName?: string;
     children?: ReactNode;
 }

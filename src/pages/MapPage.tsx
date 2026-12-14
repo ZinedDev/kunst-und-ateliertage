@@ -23,7 +23,6 @@ export default function MapPage() {
             <Header
                 tagline={mapHeader.tagline}
                 title={mapHeader.title}
-                description={mapHeader.description}
             />
             <NeighborhoodLocationFilters
                 selectedNeighborhood={selection.currentNeighborhood}

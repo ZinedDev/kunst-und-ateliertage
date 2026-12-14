@@ -9,8 +9,15 @@ import Header from "../components/layout/Header.tsx";
 import ArtistsSection from "../components/sub/artists/ArtistsSection.tsx";
 import EventsSection from "../components/sub/events/EventsSection.tsx";
 import {motion} from "motion/react";
+import {isEventDay} from "../data/SiteConfig.ts";
+import {usePageMeta} from "../hooks/usePageMeta.ts";
 
 export default function ProgramPage() {
+    usePageMeta({
+        title: programHeader.title,
+        description: programHeader.description,
+        path: "/programm",
+    });
     const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
     const routeState = location.state as {
@@ -34,9 +41,7 @@ export default function ProgramPage() {
             ? categoryParam
             : "ALL";
     const dateParam = searchParams.get("date");
-    const selectedDate = dateParam === "2026-09-18" || dateParam === "2026-09-19" || dateParam === "2026-09-20"
-        ? dateParam
-        : "ALL";
+    const selectedDate = isEventDay(dateParam) ? dateParam : "ALL";
     const [focusedArtist, setFocusedArtist] = useState(
         routeState?.artist
             ? {
@@ -79,7 +84,6 @@ export default function ProgramPage() {
             <Header
                 tagline={programHeader.tagline}
                 title={programHeader.title}
-                description={programHeader.description}
             />
 
             {/* View Switcher Button */}

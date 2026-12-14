@@ -2,6 +2,7 @@ import {useMemo} from "react";
 import {allEvents, getCategoryBadgeStyle, type ProgramCategory} from "../../../data/EventData.ts";
 import EventCard from "./EventCard.tsx";
 import ResetFiltersButton from "../ResetFiltersButton.tsx";
+import {siteConfig} from "../../../data/SiteConfig.ts";
 
 const categoryFilters: { key: ProgramCategory | "ALL"; label: string }[] = [
     {key: "PERFORMANCE_WORKSHOP", label: "Workshops & Performances"},
@@ -9,11 +10,7 @@ const categoryFilters: { key: ProgramCategory | "ALL"; label: string }[] = [
     {key: "CONCERT", label: "Konzerte"},
 ];
 
-const dateFilters = [
-    {date: "2026-09-18", label: "Fr, 18.09."},
-    {date: "2026-09-19", label: "Sa, 19.09."},
-    {date: "2026-09-20", label: "So, 20.09."},
-];
+const dateFilters = siteConfig.eventDays;
 
 const eventTitleCollator = new Intl.Collator("de-DE", {
     sensitivity: "base",
