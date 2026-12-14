@@ -91,6 +91,7 @@ export default function ProgramPage() {
                 <button
                     type="button"
                     onClick={() => updateSearchParams({view: "artists"})}
+                    aria-pressed={viewMode === "artists"}
                     className={`px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 cursor-pointer ${
                         viewMode === "artists"
                             ? "border-2 border-orange-400 bg-orange-400/10 shadow-md shadow-blue-700/20"
@@ -102,6 +103,7 @@ export default function ProgramPage() {
                 <button
                     type="button"
                     onClick={() => updateSearchParams({view: "events"})}
+                    aria-pressed={viewMode === "events"}
                     className={`px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 cursor-pointer ${
                         viewMode === "events"
                             ? "border-2 border-orange-400 bg-orange-400/10  shadow-md shadow-blue-700/20"
@@ -118,19 +120,20 @@ export default function ProgramPage() {
                     <Search className="absolute left-3 w-5 h-5 text-zinc-400 pointer-events-none"/>
                     <input
                         type="text"
+                        aria-label={viewMode === "artists" ? "Künstler*innen durchsuchen" : "Events durchsuchen"}
                         value={searchQuery}
                         onChange={(e) => updateSearchParams({search: e.target.value})}
                         placeholder={viewMode === "artists" ? "Künstler*in suchen..." : "Event, Künstler*in oder Ort suchen..."}
                         className="w-full pl-10 pr-10 py-2.5 bg-white border-2 border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-700 transition-colors shadow-xs"
                     />
-                    <button
+                    {searchQuery && <button
                         type="button"
                         onClick={() => updateSearchParams({search: null})}
                         className="absolute right-3 text-zinc-400 hover:text-zinc-600 focus:outline-none cursor-pointer"
                         aria-label="Suchfeld leeren"
                     >
                         <X className="w-4 h-4"/>
-                    </button>
+                    </button>}
                 </div>
             </div>
 

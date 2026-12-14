@@ -1,7 +1,6 @@
 import {useEffect, useId, useRef, useState, type MouseEvent} from "react";
-import {motion, AnimatePresence} from "motion/react";
+import {motion} from "motion/react";
 import {useLocation, useNavigate} from "react-router";
-//import {Globe, AtSign, Mail} from "lucide-react";
 import type {ArtistEntry} from "../../../data/Types.ts";
 import {MapPin, Menu, X} from "lucide-react";
 import ArtistCardDetails from "./ArtistCardDetails.tsx";
@@ -109,19 +108,18 @@ export default function ArtistCard({
                 <button
                     type="button"
                     onClick={handleDetailsClick}
-                    aria-label={isRevealed ? "Details schließen" : "Details öffnen"}
+                    aria-label={isRevealed ? `Details zu ${name} schließen` : `Details zu ${name} öffnen`}
                     aria-expanded={isRevealed}
                     aria-controls={detailsId}
-                    className="absolute right-2 top-2 z-10 inline-flex h-4 w-4 items-center justify-center rounded border border-zinc-800/20 bg-transparent text-zinc cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400/50 focus-visible:ring-offset-1 [-webkit-tap-highlight-color:transparent]"
+                    className="absolute right-1.5 top-1.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded border border-zinc-800/20 bg-transparent text-zinc cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400/50 focus-visible:ring-offset-1 [-webkit-tap-highlight-color:transparent]"
                 >
-                    {isRevealed ? <X size={12} className="opacity-70"/> : <Menu size={10} className="opacity-70"/>}
+                    {isRevealed ? <X size={14} className="opacity-70"/> : <Menu size={12} className="opacity-70"/>}
                 </button>
-                <AnimatePresence mode="wait" initial={false}>
                     <div className="flex flex-col items-center justify-center w-full">
 
                         {/* Artist Name */}
                         <span title={name}
-                              className="border-b mx-3 mb-3 max-w-[calc(100%-1.5rem)] truncate text-lg font-bold text-zinc-900">
+                              className="border-b mx-3 mb-3 max-w-[calc(100%-2rem)] truncate text-lg font-bold text-zinc-900">
                             {name}
                         </span>
 
@@ -162,7 +160,6 @@ export default function ArtistCard({
                             <ArtistCardDetails artist={artist}/>
                         </motion.div>
                     </div>
-                </AnimatePresence>
             </div>
         </motion.div>
     );

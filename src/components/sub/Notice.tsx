@@ -13,7 +13,7 @@ export default function Notice({ data }: NoticeProps) {
     const handleCopy = async () => {
         if (!data.link) return;
         try {
-            await navigator.clipboard.writeText(data.link.href);
+            await navigator.clipboard.writeText(data.link.label);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch (err) {
@@ -40,9 +40,11 @@ export default function Notice({ data }: NoticeProps) {
                             {data.link.label}
                         </a>
                         <button
+                            type="button"
                             onClick={handleCopy}
-                            className="hover:bg-zinc-100 rounded-full transition-colors cursor-pointer"
+                            className="p-1 hover:bg-zinc-100 rounded-full transition-colors cursor-pointer"
                             title="In die Zwischenablage kopieren"
+                            aria-label={copied ? "Kopiert" : `${data.link.label} in die Zwischenablage kopieren`}
                         >
                             {copied ? (
                                 <Check className="w-5 h-5 text-green-600" />

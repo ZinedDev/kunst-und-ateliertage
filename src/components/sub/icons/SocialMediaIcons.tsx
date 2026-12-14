@@ -7,7 +7,7 @@ export const socialMediaIcons = [
         id: 'contact',
         icon: AtSign,
         url: getMoinMailto(),
-        label: 'Contact',
+        label: 'E-Mail schreiben',
     },
     {
         id: 'instagram',
