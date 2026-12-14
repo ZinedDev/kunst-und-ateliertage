@@ -921,7 +921,7 @@ export const neighborhoodData: NeighborhoodData[] = [
     }
 ];
 
-const flyerPdf = "https://sa1np9c1c2.ufs.sh/f/xPMtTXbj0GDiEuu0ZIDhMcKd0aoRBPXH1e2u9YlSANrpDTsx";
+const flyerPdf = "/downloads/KuA_2026_Programmflyer.pdf";
 
 export const flyerData = {
     label: `Programm/Flyer ${siteConfig.year}`,

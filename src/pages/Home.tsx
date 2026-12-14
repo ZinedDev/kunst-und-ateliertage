@@ -8,11 +8,10 @@ import Notice from "../components/sub/Notice.tsx";
 import {contactNotice} from "../data/ContactData.ts";
 import {siteConfig} from "../data/SiteConfig.ts";
 import {usePageMeta} from "../hooks/usePageMeta.ts";
+import homeLogo from "../assets/images/logo-home.webp";
 
 export default function Home() {
     usePageMeta({path: "/"});
-
-    const Logo = "https://sa1np9c1c2.ufs.sh/f/xPMtTXbj0GDiflnHgtStRHWq1wx6Gy3nQsXpa2P5IOJhTkmE";
 
     return (
         <PageTransition>
@@ -27,10 +26,11 @@ export default function Home() {
                     initial={{opacity: 0, scale: 0.8}}
                     animate={{opacity: 1, scale: 1}}
                     transition={{duration: 0.5, type: "spring", stiffness: 100, damping: 10, delay: 0.1}}
-                    src={Logo}
+                    src={homeLogo}
                     alt="Kunst- und Ateliertage Logo"
-                    height={500}
                     width={500}
+                    height={233}
+                    fetchPriority="high"
                 />
                 <MainNav/>
                 <div className="mt-12">

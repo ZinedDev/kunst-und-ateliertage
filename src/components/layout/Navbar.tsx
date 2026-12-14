@@ -4,6 +4,7 @@ import {AnimatePresence, motion} from "motion/react";
 import {Menu, X} from "lucide-react";
 import {navbarItems} from "../../data/NavData.ts";
 import SocialMediaIcons from "../sub/SocialMediaIcons.tsx";
+import navbarLogo from "../../assets/images/logo-navbar.png";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -19,12 +20,12 @@ export default function Navbar() {
                         onClick={() => setIsOpen(false)}
                     >
                         <img
-                            src={"https://sa1np9c1c2.ufs.sh/f/xPMtTXbj0GDiQx9XP2vJfEeBshZi8Rq6opMyN4znYxTk1w0v"}
+                            src={navbarLogo}
                             alt=""
                             aria-hidden="true"
                             className="h-12 w-auto transition-transform group-hover:scale-105"
-                            height={50}
-                            width={48}
+                            height={48}
+                            width={46}
                         />
                     </NavLink>
                     <div>
