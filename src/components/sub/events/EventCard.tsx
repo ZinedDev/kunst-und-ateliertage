@@ -1,6 +1,5 @@
-import {useEffect, useId, useRef, useState, type MouseEvent} from "react";
+import {useId, useState} from "react";
 import {motion} from "motion/react";
-import {useLocation, useNavigate} from "react-router";
 import {Calendar, MapPin, Menu, User, X} from "lucide-react";
 import type {ProgramEntry} from "../../../data/EventData.ts";
 import {getCategoryBadgeStyle} from "../../../data/EventData.ts";
@@ -28,84 +27,26 @@ function formatTimeRange(time: { startTime: string; endTime?: string }): string 
 
 export interface EventCardProps {
     event: ProgramEntry;
-    onClick?: () => void;
-    isFocused?: boolean;
-    onFocusDismiss?: () => void;
 }
 
-export default function EventCard({
-                                      event,
-                                      onClick,
-                                      isFocused = false,
-                                      onFocusDismiss,
-                                  }: EventCardProps) {
-    const cardRef = useRef<HTMLDivElement>(null);
-    const navigate = useNavigate();
-    const currentRoute = useLocation();
+export default function EventCard({event}: EventCardProps) {
     const [isRevealed, setIsRevealed] = useState(false);
     const detailsId = useId();
     const isCardRevealed = isRevealed;
 
-    useEffect(() => {
-        if (!isFocused) return;
-
-        const focusTimer = window.setTimeout(() => {
-            cardRef.current?.scrollIntoView({behavior: "smooth", block: "center"});
-            cardRef.current?.focus({preventScroll: true});
-        }, 100);
-
-        return () => window.clearTimeout(focusTimer);
-    }, [isFocused]);
-
-    const handleClick = () => {
-        if (isFocused) {
-            cardRef.current?.blur();
-            onFocusDismiss?.();
-            return;
-        }
-
-        if (onClick) {
-            onClick();
-            return;
-        }
-
-    };
-
-    const handleDetailsClick = (event: MouseEvent<HTMLButtonElement>) => {
-        event.stopPropagation();
-        if (isFocused) {
-            onFocusDismiss?.();
-        }
+    const handleDetailsClick = () => {
         setIsRevealed((prev) => !prev);
-    };
-
-    const handleMapClick = (e: MouseEvent<HTMLButtonElement>) => {
-        e.stopPropagation();
-        navigate("/karte", {
-            state: {
-                neighborhood: event.where.neighborhood.replace(/^HH-/, ""),
-                location: event.where.venue,
-                address: event.where.address,
-                eventId: event.id,
-                event: event.what,
-                returnSearch: currentRoute.search,
-            },
-        });
     };
 
     return (
         <motion.div
-            ref={cardRef}
             layout
             transition={{layout: {duration: 0.2, type: "tween", ease: "easeInOut"}}}
-            onClick={handleClick}
-            tabIndex={-1}
-            aria-label={isFocused ? `${event.what}, ausgewähltes Event` : undefined}
-            className="break-inside-avoid mb-4 outline-none"
+            className="break-inside-avoid mb-4"
         >
             <div
                 className={`relative flex flex-col items-start px-4 py-3 border-2 rounded-xl group text-left h-auto min-h-26 justify-between hover:scale-[1.02] hover:shadow-lg transition-[transform,border-color,box-shadow] duration-200 hover:border-blue-700 ${
-                    isFocused || isRevealed
+                    isRevealed
                         ? "border-orange-400 shadow-lg scale-[1.02] "
                         : getCategoryBadgeStyle(event.category)
                 }`}
@@ -113,17 +54,17 @@ export default function EventCard({
                 <button
                     type="button"
                     onClick={handleDetailsClick}
-                    aria-label={isRevealed ? "Details schließen" : "Details öffnen"}
+                    aria-label={isRevealed ? `Details zu ${event.what} schließen` : `Details zu ${event.what} öffnen`}
                     aria-expanded={isRevealed}
                     aria-controls={detailsId}
-                    className="absolute right-2 top-2 z-10 inline-flex h-4 w-4 items-center justify-center rounded border border-zinc-800/20 bg-transparent text-zinc cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400/50 focus-visible:ring-offset-1 [-webkit-tap-highlight-color:transparent]"
+                    className="absolute right-1.5 top-1.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded border border-zinc-800/20 bg-transparent text-zinc cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400/50 focus-visible:ring-offset-1 [-webkit-tap-highlight-color:transparent]"
                 >
-                    {isRevealed ? <X size={12} className="opacity-70"/> : <Menu size={10} className="opacity-70"/>}
+                    {isRevealed ? <X size={14} className="opacity-70"/> : <Menu size={12} className="opacity-70"/>}
                 </button>
 
                 {/* Topic */}
                 <h3 title={event.what}
-                    className="w-full pr-3 truncate text-lg font-bold text-zinc-900 group-hover:text-blue-700 transition-colors leading-snug">
+                    className="w-full pr-5 truncate text-lg font-bold text-zinc-900 group-hover:text-blue-700 transition-colors leading-snug">
                     {event.what}
                 </h3>
 
@@ -138,24 +79,18 @@ export default function EventCard({
 
                     {/* Location */}
                     <div className="flex items-start gap-1.5">
-                        <button
-                            type="button"
-                            aria-label={`Auf der Karte anzeigen: ${event.where.venue}`}
-                            title="Auf der Karte anzeigen"
-                            onClick={handleMapClick}
+                        <div
                             aria-hidden={isCardRevealed}
                             inert={isCardRevealed}
-                            className="flex items-start gap-1.5 text-left text-zinc-600 hover:text-blue-700 transition-colors cursor-pointer group/pin"
+                            className="flex items-start gap-1.5 text-left text-zinc-600"
                         >
-                            <MapPin className="w-4 h-4 text-zinc-400 group-hover/pin:text-blue-700 shrink-0 mt-0.5"/>
+                            <MapPin aria-hidden="true" className="w-4 h-4 text-zinc-400 shrink-0 mt-0.5"/>
                             <div>
-                                <span
-                                    className="font-semibold text-zinc-800 group-hover/pin:text-blue-700">{event.where.venue}</span>
+                                <span className="font-semibold text-zinc-800">{event.where.venue}</span>
                                 {event.where.room && <span className="text-zinc-500"> ({event.where.room})</span>}
-                                <div
-                                    className="text-zinc-400 group-hover/pin:text-blue-700">{event.where.address}, {event.where.neighborhood}</div>
+                                <div className="text-zinc-500">{event.where.address}, {event.where.neighborhood}</div>
                             </div>
-                        </button>
+                        </div>
                     </div>
 
                     {/* Schedule / Times */}

@@ -24,13 +24,6 @@ interface EventsSectionProps {
     onCategoryToggle: (category: ProgramCategory | "ALL") => void;
     onDateToggle: (date: string) => void;
     onResetFilters: () => void;
-    focusedEvent?: {
-        eventId?: string;
-        event?: string;
-        location?: string;
-        neighborhood?: string;
-    };
-    onFocusedEventDismiss?: () => void;
 }
 
 export default function EventsSection({
@@ -40,8 +33,6 @@ export default function EventsSection({
                                           onCategoryToggle,
                                           onDateToggle,
                                           onResetFilters,
-                                          focusedEvent,
-                                          onFocusedEventDismiss,
                                       }: EventsSectionProps) {
     const filteredEvents = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
@@ -125,12 +116,6 @@ export default function EventsSection({
                     <EventCard
                         key={event.id}
                         event={event}
-                        isFocused={
-                            focusedEvent?.eventId
-                                ? event.id === focusedEvent.eventId
-                                : Boolean(focusedEvent?.event && event.what === focusedEvent.event)
-                        }
-                        onFocusDismiss={onFocusedEventDismiss}
                     />
                 ))}
             </div>

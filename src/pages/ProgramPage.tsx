@@ -1,6 +1,6 @@
-import {useCallback, useState} from "react";
+import {useCallback} from "react";
 import {Search, X} from "lucide-react";
-import {useLocation, useSearchParams} from "react-router";
+import {useSearchParams} from "react-router";
 import {programHeader} from "../data/ProgramData.ts";
 import type {ProgramCategory} from "../data/EventData.ts";
 
@@ -18,20 +18,8 @@ export default function ProgramPage() {
         description: programHeader.description,
         path: "/programm",
     });
-    const location = useLocation();
     const [searchParams, setSearchParams] = useSearchParams();
-    const routeState = location.state as {
-        artist?: string;
-        location?: string;
-        neighborhood?: string;
-        eventId?: string;
-        event?: string;
-        viewMode?: "artists" | "events";
-    } | null;
-    const viewParam = searchParams.get("view");
-    const viewMode = viewParam === "artists" || viewParam === "events"
-        ? viewParam
-        : routeState?.viewMode || (routeState?.eventId || routeState?.event ? "events" : "artists");
+    const viewMode = searchParams.get("view") === "events" ? "events" : "artists";
     const searchQuery = searchParams.get("search") || "";
     const selectedNeighborhood = searchParams.get("neighborhood");
     const selectedLocation = searchParams.get("location");
@@ -42,16 +30,6 @@ export default function ProgramPage() {
             : "ALL";
     const dateParam = searchParams.get("date");
     const selectedDate = isEventDay(dateParam) ? dateParam : "ALL";
-    const [focusedArtist, setFocusedArtist] = useState(
-        routeState?.artist
-            ? {
-                artist: routeState.artist,
-                location: routeState.location,
-                neighborhood: routeState.neighborhood,
-            }
-            : null,
-    );
-
     const updateSearchParams = useCallback((updates: Record<string, string | null>) => {
         setSearchParams(current => {
             const next = new URLSearchParams(current);
@@ -64,18 +42,8 @@ export default function ProgramPage() {
             });
             if (!next.has("view")) next.set("view", viewMode);
             return next;
-        }, {replace: true, state: location.state});
-    }, [location.state, setSearchParams, viewMode]);
-    const [focusedEvent, setFocusedEvent] = useState(
-        routeState?.eventId || routeState?.event
-            ? {
-                eventId: routeState.eventId,
-                event: routeState.event,
-                location: routeState.location,
-                neighborhood: routeState.neighborhood,
-            }
-            : null,
-    );
+        }, {replace: true});
+    }, [setSearchParams, viewMode]);
 
     return (
         <PageTransition>
@@ -166,8 +134,6 @@ export default function ProgramPage() {
                             neighborhood: null,
                             location: null,
                         })}
-                        focusedArtist={focusedArtist?.artist ? focusedArtist : undefined}
-                        onFocusedArtistDismiss={() => setFocusedArtist(null)}
                     />
                 </motion.div>
 
@@ -197,8 +163,6 @@ export default function ProgramPage() {
                             category: null,
                             date: null,
                         })}
-                        focusedEvent={focusedEvent?.eventId || focusedEvent?.event ? focusedEvent : undefined}
-                        onFocusedEventDismiss={() => setFocusedEvent(null)}
                     />
                 </motion.div>
             </section>

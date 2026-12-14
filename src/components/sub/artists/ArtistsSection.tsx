@@ -11,12 +11,6 @@ interface ArtistsSectionProps {
     onNeighborhoodToggle: (neighborhood: string) => void;
     onLocationToggle: (location: string) => void;
     onResetFilters: () => void;
-    focusedArtist?: {
-        artist: string;
-        location?: string;
-        neighborhood?: string;
-    };
-    onFocusedArtistDismiss?: () => void;
 }
 
 export default function ArtistsSection({
@@ -26,8 +20,6 @@ export default function ArtistsSection({
                                            onNeighborhoodToggle,
                                            onLocationToggle,
                                            onResetFilters,
-                                           focusedArtist,
-                                           onFocusedArtistDismiss,
                                        }: ArtistsSectionProps) {
     const filteredArtists = useMemo(() => {
         const artists: Array<ArtistCardEntry> = [];
@@ -76,12 +68,6 @@ export default function ArtistsSection({
                     <ArtistCard
                         key={`${artist.artist}-${artist.location}`}
                         artist={artist}
-                        isFocused={
-                            artist.artist === focusedArtist?.artist &&
-                            artist.location === focusedArtist?.location &&
-                            artist.neighborhood === focusedArtist?.neighborhood
-                        }
-                        onFocusDismiss={onFocusedArtistDismiss}
                     />
                 ))}
             </div>

@@ -1,6 +1,5 @@
-import {useEffect, useId, useRef, useState, type MouseEvent} from "react";
+import {useId, useState} from "react";
 import {motion} from "motion/react";
-import {useLocation, useNavigate} from "react-router";
 import type {ArtistEntry} from "../../../data/Types.ts";
 import {MapPin, Menu, X} from "lucide-react";
 import ArtistCardDetails from "./ArtistCardDetails.tsx";
@@ -19,88 +18,32 @@ export type ArtistCardEntry = (ArtistEntry | { name: string; location: string; n
 
 export interface ArtistCardProps {
     artist: ArtistCardEntry;
-    onClick?: () => void;
-    isFocused?: boolean;
-    onFocusDismiss?: () => void;
 }
 
-export default function ArtistCard({
-                                       artist,
-                                       onClick,
-                                       isFocused = false,
-                                       onFocusDismiss,
-                                   }: ArtistCardProps) {
+export default function ArtistCard({artist}: ArtistCardProps) {
     const [isRevealed, setIsRevealed] = useState(false);
     const detailsId = useId();
-    const cardRef = useRef<HTMLDivElement>(null);
-    const navigate = useNavigate();
-    const currentRoute = useLocation();
 
     const name = artist.artist || artist.name || "";
     const location = artist.location || artist.area || "";
     const neighborhood = artist.neighborhood || "";
     const isCardRevealed = isRevealed;
 
-    useEffect(() => {
-        if (!isFocused) return;
-
-        const focusTimer = window.setTimeout(() => {
-            cardRef.current?.scrollIntoView({behavior: "smooth", block: "center"});
-            cardRef.current?.focus({preventScroll: true});
-        }, 100);
-
-        return () => window.clearTimeout(focusTimer);
-    }, [isFocused]);
-
-    const handleClick = () => {
-        if (isFocused) {
-            cardRef.current?.blur();
-            onFocusDismiss?.();
-            return;
-        }
-
-        if (onClick) {
-            onClick();
-            return;
-        }
-    };
-
-    const handleDetailsClick = (event: MouseEvent<HTMLButtonElement>) => {
-        event.stopPropagation();
-        if (isFocused) {
-            onFocusDismiss?.();
-        }
+    const handleDetailsClick = () => {
         setIsRevealed((prev) => !prev);
-    };
-
-    const handleMapClick = (event: MouseEvent<HTMLButtonElement>) => {
-        event.stopPropagation();
-        navigate("/karte", {
-            state: {
-                neighborhood,
-                location,
-                artist: name,
-                returnSearch: currentRoute.search,
-            },
-        });
     };
 
     return (
         <motion.div
-            ref={cardRef}
             layout
             transition={{
                 layout: {duration: 0.2, type: "tween", ease: "easeInOut"}
             }}
-            onClick={handleClick}
-            tabIndex={-1}
-            aria-label={isFocused ? `${name}, ausgewählte Künstler*in` : undefined}
-            className="outline-none"
         >
             <div
 
                 className={`relative flex flex-col items-start px-4 py-3 bg-white border-2 rounded-xl group text-left w-full h-auto min-h-26 justify-between hover:scale-[1.02] hover:border-blue-700 hover:shadow-lg transition-[transform,border-color,box-shadow] duration-200  ${
-                    isFocused || isRevealed
+                    isRevealed
                         ? "border-orange-400 shadow-lg scale-[1.02]"
                         : "border-zinc-100"
                 }`}
@@ -126,23 +69,19 @@ export default function ArtistCard({
                         {/* Artist Location */}
                         <div
                             className="flex items-center gap-0.5 text-[12px] text-zinc-500 uppercase tracking-wider font-medium">
-                            <button
-                                type="button"
-                                aria-label={`Auf der Karte anzeigen: ${location}`}
-                                title="Auf der Karte anzeigen"
-                                onClick={handleMapClick}
+                            <div
                                 aria-hidden={isCardRevealed}
                                 inert={isCardRevealed}
-                                className="flex flex-row items-center gap-x-1 justify-center rounded text-zinc-700 cursor-pointer hover:scale-110 transition-transform duration-300"
+                                className="flex flex-row items-center gap-x-1 justify-center rounded text-zinc-700"
                             >
                                 <div className="flex flex-col items-center justify-center">
-                                    <MapPin className="text-blue-600 w-3 h-3"/>
+                                    <MapPin aria-hidden="true" className="text-blue-600 w-3 h-3"/>
                                     <span>{location}</span>
                                     <span className="text-blue-600 font-bold">
                                 {neighborhood}
                                 </span>
                                 </div>
-                            </button>
+                            </div>
                         </div>
 
                         {/* Artist Details Container */}
