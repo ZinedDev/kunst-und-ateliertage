@@ -769,7 +769,7 @@ export function getCategoryBadgeStyle(cat: ProgramCategory): string {
         case "CONCERT":
             return "bg-purple-400/10 text-zinc-800 border-zinc-100";
         default:
-            return "bg-orange-400/10 text-zinc-800 border-zinc-100";
+            return "bg-elbinsel-soft text-zinc-800 border-zinc-100";
     }
 }
 

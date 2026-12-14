@@ -45,9 +45,9 @@ export default function EventCard({event}: EventCardProps) {
             className="break-inside-avoid mb-4"
         >
             <div
-                className={`relative flex flex-col items-start px-4 py-3 border-2 rounded-xl group text-left h-auto min-h-26 justify-between hover:scale-[1.02] hover:shadow-lg transition-[transform,border-color,box-shadow] duration-200 hover:border-blue-700 ${
+                className={`relative flex flex-col items-start px-4 py-3 border-2 rounded-xl group text-left h-auto min-h-26 justify-between hover:scale-[1.02] hover:shadow-lg transition-[transform,border-color,box-shadow] duration-200 hover:border-stone-400 ${
                     isRevealed
-                        ? "border-orange-400 shadow-lg scale-[1.02] "
+                        ? "border-elbinsel shadow-lg scale-[1.02] "
                         : getCategoryBadgeStyle(event.category)
                 }`}
             >
@@ -64,7 +64,7 @@ export default function EventCard({event}: EventCardProps) {
 
                 {/* Topic */}
                 <h3 title={event.what}
-                    className="w-full pr-5 truncate text-lg font-bold text-zinc-900 group-hover:text-blue-700 transition-colors leading-snug">
+                    className="w-full pr-5 truncate text-lg font-bold text-zinc-900 group-hover:text-elbe transition-colors leading-snug">
                     {event.what}
                 </h3>
 

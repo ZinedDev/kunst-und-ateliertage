@@ -26,7 +26,7 @@ export default function ArtistCardDetails({artist}: ArtistCardDetailsProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 text-blue-600 hover:underline break-all"
+                            className="inline-flex items-center gap-1.5 text-elbinsel hover:underline break-all"
                         >
                             <span>{artist.website}</span>
                         </a>
@@ -44,7 +44,7 @@ export default function ArtistCardDetails({artist}: ArtistCardDetailsProps) {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         onClick={(e) => e.stopPropagation()}
-                                        className="inline-flex items-center gap-1.5 text-pink-600 hover:underline"
+                                        className="inline-flex items-center gap-1.5 text-elbe hover:underline"
                                     >
                                         <span>{sm}</span>
                                     </a>
@@ -57,7 +57,7 @@ export default function ArtistCardDetails({artist}: ArtistCardDetailsProps) {
                         <a
                             href={`mailto:${artist.email}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 text-zinc-600 hover:text-blue-600 hover:underline break-all"
+                            className="inline-flex items-center gap-1.5 text-zinc-600 hover:text-elbinsel hover:underline break-all"
                         >
                             <span>{artist.email}</span>
                         </a>

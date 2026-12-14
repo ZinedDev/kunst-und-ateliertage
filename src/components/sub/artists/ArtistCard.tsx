@@ -42,9 +42,9 @@ export default function ArtistCard({artist}: ArtistCardProps) {
         >
             <div
 
-                className={`relative flex flex-col items-start px-4 py-3 bg-white border-2 rounded-xl group text-left w-full h-auto min-h-26 justify-between hover:scale-[1.02] hover:border-blue-700 hover:shadow-lg transition-[transform,border-color,box-shadow] duration-200  ${
+                className={`relative flex flex-col items-start px-4 py-3 bg-white border-2 rounded-xl group text-left w-full h-auto min-h-26 justify-between hover:scale-[1.02] hover:border-stone-400 hover:shadow-lg transition-[transform,border-color,box-shadow] duration-200  ${
                     isRevealed
-                        ? "border-orange-400 shadow-lg scale-[1.02]"
+                        ? "border-elbinsel shadow-lg scale-[1.02]"
                         : "border-zinc-100"
                 }`}
             >
@@ -75,9 +75,9 @@ export default function ArtistCard({artist}: ArtistCardProps) {
                                 className="flex flex-row items-center gap-x-1 justify-center rounded text-zinc-700"
                             >
                                 <div className="flex flex-col items-center justify-center">
-                                    <MapPin aria-hidden="true" className="text-blue-600 w-3 h-3"/>
+                                    <MapPin aria-hidden="true" className="text-elbinsel w-3 h-3"/>
                                     <span>{location}</span>
-                                    <span className="text-blue-600 font-bold">
+                                    <span className="text-elbe font-bold">
                                 {neighborhood}
                                 </span>
                                 </div>

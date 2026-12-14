@@ -8,7 +8,7 @@ export default function ResetFiltersButton({onClick}: ResetFiltersButtonProps) {
             <button
                 type="button"
                 onClick={onClick}
-                className="text-xs font-semibold text-blue-700 hover:underline cursor-pointer"
+                className="text-xs font-semibold text-elbe hover:underline cursor-pointer"
             >
                 Filter zurücksetzen
             </button>

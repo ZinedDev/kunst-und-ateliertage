@@ -1,11 +1,5 @@
 @import "tailwindcss";
-
-@layer base {
-  /* Schmale, aber sichtbare Scrollbalken: zeigen, dass es weitergeht */
-  html, main {
-    scrollbar-width: thin;
-  }
-}
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
 
 @theme {
   /* Custom mobile-first breakpoints */
@@ -15,19 +9,42 @@
   --breakpoint-lg: 64rem;   /* 1024px */
   --breakpoint-xl: 80rem;   /* 1280px */
   --breakpoint-2xl: 96rem;  /* 1536px */
+
+  /* Schrift: eine Familie für alles, Optical Size macht Titel kräftig und Text ruhig */
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Farben aus dem Logo und der Elbe */
+  --color-elbinsel: #ff7500;      /* Logo-Orange: Flächen, Markierungen, Fokus */
+  --color-elbinsel-text: #b84a00; /* Orange für Text, ausreichend Kontrast auf Weiß */
+  --color-elbinsel-soft: #fff1e5; /* zarte Fläche für Hervorhebungen */
+  --color-elbe: #1e3a8a;          /* Links und interaktive Elemente */
+  --color-kai: #e7e5e4;           /* Linien */
+  --color-tinte: #1c1917;         /* Text */
+  --color-tinte-leise: #57534e;   /* Nebentext */
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+    color: var(--color-tinte);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-elbinsel);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-body {
-  margin: 0;
-  overflow-x: hidden;
 }

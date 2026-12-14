@@ -1,5 +1,6 @@
 import type {ReactNode} from "react";
 import Navbar from "./Navbar.tsx";
+import Footer from "./Footer.tsx";
 
 type AppLayoutProps = {
     children: ReactNode;
@@ -7,25 +8,25 @@ type AppLayoutProps = {
 
 export default function AppLayout({children}: AppLayoutProps) {
     return (
-        <div className="min-h-screen lg:h-screen lg:overflow-hidden overflow-x-hidden">
-            {/* Accessibility skip link */}
+        <div className="min-h-screen flex flex-col bg-white font-sans">
             <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-neutral-950 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-tinte focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
             >
                 Zum Inhalt springen
             </a>
 
             <Navbar/>
 
-            {/* Main content */}
             <main
                 id="main-content"
                 tabIndex={-1}
-                className="outline-none lg:ml-0 lg:h-full mt-16 lg:mt-10 px-2 lg:px-10 bg-white flex flex-col items-center lg:overflow-y-auto w-full overflow-x-hidden"
+                className="outline-none flex-1 w-full px-4 sm:px-6 lg:px-10 flex flex-col items-center"
             >
                 {children}
             </main>
+
+            <Footer/>
         </div>
     );
 }

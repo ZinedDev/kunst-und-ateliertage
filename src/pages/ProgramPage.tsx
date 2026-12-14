@@ -62,8 +62,8 @@ export default function ProgramPage() {
                     aria-pressed={viewMode === "artists"}
                     className={`px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 cursor-pointer ${
                         viewMode === "artists"
-                            ? "border-2 border-orange-400 bg-orange-400/10 shadow-md shadow-blue-700/20"
-                            : "bg-white border-2 border-zinc-200 text-zinc-600 hover:border-blue-700 hover:text-blue-700"
+                            ? "border-2 border-elbinsel bg-elbinsel-soft text-tinte"
+                            : "bg-white border-2 border-zinc-200 text-zinc-600 hover:border-tinte hover:text-tinte"
                     }`}
                 >
                     Künstler*innen
@@ -74,8 +74,8 @@ export default function ProgramPage() {
                     aria-pressed={viewMode === "events"}
                     className={`px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 cursor-pointer ${
                         viewMode === "events"
-                            ? "border-2 border-orange-400 bg-orange-400/10  shadow-md shadow-blue-700/20"
-                            : "bg-white border-2 border-zinc-200 text-zinc-600 hover:border-blue-700 hover:text-blue-700"
+                            ? "border-2 border-elbinsel bg-elbinsel-soft text-tinte "
+                            : "bg-white border-2 border-zinc-200 text-zinc-600 hover:border-tinte hover:text-tinte"
                     }`}
                 >
                     Events
@@ -92,7 +92,7 @@ export default function ProgramPage() {
                         value={searchQuery}
                         onChange={(e) => updateSearchParams({search: e.target.value})}
                         placeholder={viewMode === "artists" ? "Künstler*in suchen..." : "Event, Künstler*in oder Ort suchen..."}
-                        className="w-full pl-10 pr-10 py-2.5 bg-white border-2 border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-700 transition-colors shadow-xs"
+                        className="w-full pl-10 pr-10 py-2.5 bg-white border-2 border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-elbinsel transition-colors shadow-xs"
                     />
                     {searchQuery && <button
                         type="button"

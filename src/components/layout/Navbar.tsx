@@ -1,94 +1,59 @@
-import {useState} from "react";
 import {NavLink} from "react-router";
-import {AnimatePresence, motion} from "motion/react";
-import {Menu, X} from "lucide-react";
+import {Download} from "lucide-react";
 import {navbarItems} from "../../data/NavData.ts";
-import SocialMediaIcons from "../sub/SocialMediaIcons.tsx";
+import {flyerData} from "../../data/ProgramData.ts";
+import {siteConfig} from "../../data/SiteConfig.ts";
 import navbarLogo from "../../assets/images/logo-navbar.png";
 
+const linkBase =
+    "relative inline-flex h-10 items-center px-1 text-base font-semibold transition-colors " +
+    "after:absolute after:inset-x-1 after:bottom-1 after:h-[3px] after:rounded-full after:transition-transform after:origin-left";
+
 export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-
     return (
-        <>
-            <header className="fixed left-0 top-0 z-40 w-full border-b-2 border-zinc-800 px-2 backdrop-blur-xl sm:px-6">
-                <div className="flex items-center justify-between">
-                    <NavLink
-                        to="/"
-                        aria-label="Zur Startseite"
-                        className="group inline-flex h-14 items-center"
-                        onClick={() => setIsOpen(false)}
-                    >
-                        <img
-                            src={navbarLogo}
-                            alt=""
-                            aria-hidden="true"
-                            className="h-12 w-auto transition-transform group-hover:scale-105"
-                            height={48}
-                            width={46}
-                        />
-                    </NavLink>
-                    <div>
-                        <SocialMediaIcons />
-                    </div>
-                    <button
-                        type="button"
-                        onClick={() => setIsOpen((current) => !current)}
-                        aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
-                        aria-expanded={isOpen}
-                        className="mr-2 ml-3 inline-flex h-8 w-8 items-center justify-center rounded-xl border-2 border-zinc-800 bg-transparent text-zinc transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                    >
-                        {isOpen ? <X size={24}/> : <Menu size={18}/>}
-                    </button>
-                </div>
-            </header>
-            <AnimatePresence>
-                {isOpen && (
-                    <>
-                        <motion.button
-                            type="button"
-                            aria-label="Menü schließen"
-                            className="fixed inset-0 z-30 bg-neutral-950/40 backdrop-blur-sm"
-                            initial={{opacity: 0}}
-                            animate={{opacity: 1}}
-                            exit={{opacity: 0}}
-                            onClick={() => setIsOpen(false)}
-                        />
+        <header className="sticky top-0 z-40 w-full border-b border-kai bg-white/90 backdrop-blur-md">
+            <nav
+                aria-label="Hauptnavigation"
+                className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10"
+            >
+                <NavLink to="/" className="flex items-center gap-3 rounded-md" aria-label="Zur Startseite">
+                    <img src={navbarLogo} alt="" width={46} height={48} className="h-10 w-auto"/>
+                    <span className="hidden sm:block leading-tight">
+                        <span className="block text-[15px] font-bold [font-variation-settings:'opsz'_24]">
+                            Kunst- und Ateliertage
+                        </span>
+                        <span className="block text-sm text-tinte-leise">
+                            {siteConfig.dateLabel}
+                        </span>
+                    </span>
+                </NavLink>
 
-                        <motion.nav
-                            className="w-1/2 lg:w-1/6 fixed left-1/2 -translate-x-1/2 top-20 z-50 rounded-xl border-2 border-zinc-800 bg-white p-4 shadow-2xl"
-                            initial={{opacity: 0, y: -16, scale: 0.96}}
-                            animate={{opacity: 1, y: 0, scale: 1}}
-                            exit={{opacity: 0, y: -16, scale: 0.96}}
-                            transition={{
-                                duration: 0.25,
-                                ease: [0.22, 1, 0.36, 1],
-                            }}
+                <div className="flex items-center gap-4 sm:gap-6">
+                    {navbarItems.map(item => (
+                        <NavLink
+                            key={item.path}
+                            to={item.path}
+                            className={({isActive}) =>
+                                `${linkBase} ${isActive
+                                    ? "text-tinte after:bg-elbinsel after:scale-x-100"
+                                    : "text-tinte-leise hover:text-tinte after:bg-elbinsel after:scale-x-0 hover:after:scale-x-100"}`
+                            }
                         >
-                            <div className="flex flex-col items-center gap-2">
-                                {navbarItems.map((item) => (
-                                    <NavLink
-                                        key={item.path}
-                                        to={item.path}
-                                        onClick={() => setIsOpen(false)}
-                                        end={item.path === "/"}
-                                        className={({isActive}) =>
-                                            [
-                                                "rounded-xl px-4 py-3 text-lg font-semibold transition-all",
-                                                isActive
-                                                    ? "bg-orange-400/10 border-2 border-orange-400 rounded-xl"
-                                                    : "text-neutral-700 hover:scale-[1.04] hover:text-neutral-950",
-                                            ].join(" ")
-                                        }
-                                    >
-                                        {item.label}
-                                    </NavLink>
-                                ))}
-                            </div>
-                        </motion.nav>
-                    </>
-                )}
-            </AnimatePresence>
-        </>
+                            {item.label}
+                        </NavLink>
+                    ))}
+                    <a
+                        href={flyerData.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 items-center gap-2 rounded-full bg-elbinsel px-4 text-sm font-semibold text-tinte transition-colors hover:bg-[#ff8a26]"
+                    >
+                        <Download aria-hidden="true" className="h-4 w-4"/>
+                        Flyer
+                        <span className="sr-only">(PDF)</span>
+                    </a>
+                </div>
+            </nav>
+        </header>
     );
 }

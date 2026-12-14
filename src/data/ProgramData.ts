@@ -924,6 +924,6 @@ export const neighborhoodData: NeighborhoodData[] = [
 const flyerPdf = "/downloads/KuA_2026_Programmflyer.pdf";
 
 export const flyerData = {
-    label: `Programm/Flyer ${siteConfig.year}`,
+    label: `Flyer ${siteConfig.year}`,
     href: flyerPdf
 };

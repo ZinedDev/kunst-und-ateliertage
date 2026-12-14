@@ -37,8 +37,8 @@ export default function NeighborhoodLocationFilters({
                         onClick={() => onNeighborhoodToggle(name)}
                         className={`px-3 py-1.5 rounded-lg border-2 text-base max-sm:text-[11px] font-bold transition-all duration-300 cursor-pointer ${
                             selectedNeighborhood === name
-                                ? "border-orange-400 bg-orange-400/10 shadow-md shadow-blue-700/20"
-                                : "bg-white border-zinc-200 text-zinc-600 hover:border-blue-700 hover:text-blue-700"
+                                ? "border-elbinsel bg-elbinsel-soft text-tinte"
+                                : "bg-white border-zinc-200 text-zinc-600 hover:border-tinte hover:text-tinte"
                         }`}
                         aria-pressed={selectedNeighborhood === name}
                     >
@@ -69,8 +69,8 @@ export default function NeighborhoodLocationFilters({
                                 isMuted
                                     ? "bg-white border-zinc-200 text-zinc-400 opacity-40 cursor-not-allowed pointer-events-none"
                                     : isSelected
-                                    ? "border-orange-400 bg-orange-400/10 shadow-md shadow-blue-700/20 cursor-pointer"
-                                    : "bg-white border-zinc-200 text-zinc-600 hover:border-blue-700 hover:text-blue-700 cursor-pointer"
+                                    ? "border-elbinsel bg-elbinsel-soft text-tinte cursor-pointer"
+                                    : "bg-white border-zinc-200 text-zinc-600 hover:border-tinte hover:text-tinte cursor-pointer"
                             }`}
                         >
                             {name}

@@ -1,73 +1,66 @@
-import {motion} from "motion/react";
-import PageTransition from "../components/layout/PageTransitions.tsx";
-import Header from "../components/layout/Header.tsx";
-import {impressumFacts, impressumHeader} from "../data/ImpressumData.ts";
-import SectionFacts from "../components/sub/SectionFacts.tsx";
+import LegalPage, {type LegalSection} from "../components/layout/LegalPage.tsx";
 import {getMoinEmail, getMoinMailto} from "../utils/email.ts";
 import {usePageMeta} from "../hooks/usePageMeta.ts";
 
+const sections: LegalSection[] = [
+    {
+        id: "verantwortlich",
+        title: "Verantwortlich für den Inhalt",
+        content: (
+            <>
+                <p>Verantwortlich im Sinne des Presserechts für kunstundateliertage.de:</p>
+                <address className="not-italic">
+                    Verein zur Förderung von Kunst und Kultur in den Veringhöfen e.V.<br/>
+                    Am Veringhof 23a<br/>
+                    21107 Hamburg
+                </address>
+                <p>
+                    E-Mail: <a href={getMoinMailto()}>{getMoinEmail()}</a>
+                </p>
+            </>
+        ),
+    },
+    {
+        id: "organisation",
+        title: "Organisation",
+        content: (
+            <p>
+                Die Elbinsel Kunst- und Ateliertage werden ehrenamtlich von der PR-AG
+                des Atelierhaus 23 organisiert.
+            </p>
+        ),
+    },
+    {
+        id: "haftung",
+        title: "Haftung für Links",
+        content: (
+            <p>
+                Wir prüfen Inhalte sorgfältig, übernehmen aber keine Haftung für die Inhalte
+                externer Links. Für verlinkte Seiten sind ausschließlich deren Betreiber
+                verantwortlich.
+            </p>
+        ),
+    },
+    {
+        id: "urheberrecht",
+        title: "Urheberrecht",
+        content: (
+            <p>
+                Alle Rechte, insbesondere das Recht auf Vervielfältigung, Verbreitung und
+                Übersetzung, bleiben vorbehalten. Abbildungen dürfen nur mit Genehmigung der
+                jeweiligen Künstler*innen vervielfältigt, verbreitet oder elektronisch
+                verarbeitet werden.
+            </p>
+        ),
+    },
+];
+
 export default function Impressum() {
     usePageMeta({
-        title: impressumHeader.title,
-        description: impressumHeader.description,
+        title: "Impressum",
+        description: "Impressum der Elbinsel Kunst- und Ateliertage: Verantwortliche, Kontakt und rechtliche Hinweise.",
         path: "/impressum",
     });
 
-    return (
-        <PageTransition>
-            <Header
-                tagline={impressumHeader.tagline}
-                title={impressumHeader.title}
-            />
-            <section>
-
-                <div>
-                    <SectionFacts facts={impressumFacts}/>
-                </div>
-
-
-                <motion.div
-                    className="mt-8 mb-8 grid gap-6 lg:grid-cols-[1fr_0.8fr]"
-                    initial={{opacity: 0, y: 24}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={{duration: 0.35, delay: 0.15}}
-                >
-                    <article
-                        className="rounded-4xl border-2 border-zinc-800 p-4 text-zinc-800 shadow-sm sm:p-8 md:p-10">
-                        <h2 className="text-2xl font-black text-neutral-950">
-                            Verantwortlichkeit
-                        </h2>
-
-                        <div className="mt-2 space-y-1 leading-8 ">
-                            <p>
-                                Für die Inhalte auf den Internetseiten{" "}
-                                <strong className="font-bold text-neutral-950">
-                                    kunstundateliertage.de
-                                </strong>{" "}
-                                zeichnet im presserechtlichen Sinne verantwortlich:
-                            </p>
-
-                            <div className="mt-2 rounded-3xl p-2">
-                                <p className="font-bold text-neutral-950">
-                                    Verein zur Förderung von Kunst und Kultur in den Veringhöfen
-                                    e.V.
-                                </p>
-                                <p>Am Veringhof 23a</p>
-                                <p>21107 Hamburg</p>
-                            </div>
-
-                            <div className="mt-2">
-                                <a
-                                    href={getMoinMailto()}
-                                    className="wrap-break-word text-lg font-black text-blue-700 transition hover:text-blue-900"
-                                >
-                                    {getMoinEmail()}
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                </motion.div>
-            </section>
-        </PageTransition>
-    );
+    return <LegalPage title="Impressum" sections={sections}/>;
 }

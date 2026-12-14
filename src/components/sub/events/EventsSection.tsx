@@ -80,8 +80,8 @@ export default function EventsSection({
                         onClick={() => onCategoryToggle(filter.key)}
                         className={`px-3 py-1.5 rounded-lg border-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
                             selectedCategory === filter.key
-                                ? `${getCategoryBadgeStyle(filter.key as ProgramCategory)} shadow-md shadow-blue-700/20`
-                                : "bg-white border-2 border-zinc-200 text-zinc-600 hover:border-blue-700 hover:text-blue-700"
+                                ? `${getCategoryBadgeStyle(filter.key as ProgramCategory)}`
+                                : "bg-white border-2 border-zinc-200 text-zinc-600 hover:border-tinte hover:text-tinte"
                         }`}
                     >
                         {filter.label}
@@ -99,8 +99,8 @@ export default function EventsSection({
                         onClick={() => onDateToggle(filter.date)}
                         className={`px-2.5 py-1 rounded-md border text-xs font-semibold transition-all duration-200 cursor-pointer ${
                             selectedDate === filter.date
-                                ? "border-2 border-orange-400 bg-orange-400/10 shadow-md shadow-blue-700/20"
-                                : "bg-white border-2 border-zinc-200 text-zinc-600 hover:border-blue-700 hover:text-blue-700"
+                                ? "border-2 border-elbinsel bg-elbinsel-soft text-tinte"
+                                : "bg-white border-2 border-zinc-200 text-zinc-600 hover:border-tinte hover:text-tinte"
                         }`}
                     >
                         {filter.label}

@@ -1,5 +1,6 @@
 import {Route, Routes, useLocation, Navigate} from "react-router";
 import {AnimatePresence} from "motion/react";
+import {useEffect} from "react";
 
 import AppLayout from "./components/layout/AppLayout";
 import Home from "./pages/Home.tsx";
@@ -10,6 +11,11 @@ import Datenschutz from "./pages/Datenschutz.tsx";
 export default function App() {
     const location = useLocation();
     const routeTransitionKey = location.pathname.replace(/\/+$/, "") || "/";
+
+    // Beim Seitenwechsel oben anfangen
+    useEffect(() => {
+        window.scrollTo({top: 0});
+    }, [location.pathname]);
 
     return (
         <AppLayout>

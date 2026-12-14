@@ -4,22 +4,6 @@ export interface HeaderData {
     description: string;
 }
 
-export type SectionFacts = {
-    label: string;
-    value: string;
-}
-
-export type NoticeData = {
-    title: string;
-    text?: string;
-    link?: {
-        label: string;
-        href: string;
-    };
-    titleClassName?: string;
-    textClassName?: string;
-}
-
 export interface ArtistEntry {
     artist: string;
     art: string[];
