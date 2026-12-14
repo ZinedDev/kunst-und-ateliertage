@@ -149,7 +149,6 @@ export const katharinaEinhoff: ArtistEntry = {
     artist: "Katharina Einhoff",
     art: ["Zeichnung", "Illustration"],
     area: "Windmühle Johanna",
-    email: "katharinaeinhoff@gmx.de"
 };
 
 // --------------------------------------------------
@@ -240,7 +239,6 @@ export const paulinaOhl: ArtistEntry = {
     artist: "Paulina Ohl",
     art: ["Fotografie"],
     area: "Deichdiele",
-    email: "pauli.ohl@web.de",
     socialMedia: ["@paulinaohl"]
 };
 
@@ -248,7 +246,6 @@ export const nicoManozkow: ArtistEntry = {
     artist: "Nico Manozkow",
     art: ["Fotografie"],
     area: "Deichdiele",
-    email: "nicomanozkow@gmail.com",
     socialMedia: ["@manozkow"]
 };
 
@@ -260,7 +257,6 @@ export const anqiLyu: ArtistEntry = {
     artist: "Anqi Lyu",
     art: ["handgemachte Keramikwaren"],
     area: "Keramikwerkstatt",
-    email: "hallo@studioanqi.de",
     socialMedia: ["@angellv1920"]
 };
 
@@ -285,7 +281,6 @@ export const bereniceMoeller: ArtistEntry = {
     art: ["Textilkunst"],
     area: "Zinnwerke e.V.",
     website: "www.studioboldo.com",
-    email: "berenice@studioboldo.com",
     socialMedia: ["@studioboldo"]
 };
 
@@ -334,7 +329,6 @@ export const benteWolke: ArtistEntry = {
     art: ["Bildobjekte", "Malerei"],
     area: "Atelierhof | Garten",
     website: "www.bente-wolke.de",
-    email: "mail@bente-wolke.de",
     socialMedia: ["@bente_wolke"]
 };
 
@@ -342,7 +336,6 @@ export const mareikeAlexander: ArtistEntry = {
     artist: "Mareike Alexander",
     art: ["Kostümgestaltung", "Textilkunst"],
     area: "Atelierhof | Hinterhof | 1. Stock",
-    email: "fraumareikealexander@gmail.com",
     socialMedia: ["@almamaalalma"]
 };
 
@@ -351,7 +344,6 @@ export const lotteBraeuning: ArtistEntry = {
     art: ["Kinderbuchillustration"],
     area: "Atelierhof | Hinterhof | 1. Stock",
     website: "www.lottebraeuning.de",
-    email: "post@lottebraeuning.de",
     socialMedia: ["@lottebraeuning_illustration"]
 };
 
@@ -398,7 +390,6 @@ export const klaasGoerges: ArtistEntry = {
     art: ["Malerei"],
     area: "Vitacurare Kunstlabor",
     website: "www.vitacurare.de",
-    email: "kg@vitacurare.de"
 };
 
 export const nathalieHallmann: ArtistEntry = {
@@ -406,7 +397,6 @@ export const nathalieHallmann: ArtistEntry = {
     art: ["Makramee für Anfänger:innen"],
     area: "Vitacurare Kunstlabor",
     website: "www.vitacurare.de",
-    email: "nah@vitacurare.de"
 };
 
 // --------------------------------------------------
@@ -454,7 +444,6 @@ export const juergenWeber: ArtistEntry = {
     artist: "Jürgen Weber",
     art: ["3d Collagen", "Maschinen", "Zeichnungen"],
     area: "Der geheimnisvolle Dachboden",
-    email: "juergenweber.zeitmomente@gmail.com",
     socialMedia: ["@zeitmomente_in_3d"]
 };
 
@@ -466,7 +455,6 @@ export const tamaraNiederweis: ArtistEntry = {
     artist: "Tamara Niederweis",
     art: ["Urban Art Malerei"],
     area: "HoFa - Kommunikationszentrum Honigfabrik | Malerei Atelier",
-    email: "tamara.niederweis@gmail.com",
     socialMedia: ["@lagraffeusearts"]
 };
 
@@ -474,7 +462,6 @@ export const leonorDuque: ArtistEntry = {
     artist: "Leonor Duque",
     art: ["Malerei"],
     area: "HoFa - Kommunikationszentrum Honigfabrik | Malerei Atelier",
-    email: "leonorrecio.duque@gmail.com",
     socialMedia: ["@leonorduque_"]
 };
 
@@ -494,7 +481,6 @@ export const julioCelisRodriguez: ArtistEntry = {
     artist: "Julio Celis Rodriguez",
     art: ["Musik"],
     area: "HoFa - Kommunikationszentrum Honigfabrik | Musik Atelier",
-    email: "celiselgato@gmail.com",
     socialMedia: ["@celiselgato"]
 };
 
@@ -507,7 +493,6 @@ export const thomasKleine: ArtistEntry = {
     art: ["Papierschnitt", "Monotypie", "Installation"],
     area: "Atelierhaus 23 | 2. Etage",
     website: "www.thomas-kleine.de",
-    email: "mail@thomas-kleine.de",
     socialMedia: ["@thomaskleinestudio"]
 };
 
@@ -532,14 +517,12 @@ export const elkeEhninger: ArtistEntry = {
     art: ["Collage"],
     area: "Atelierhaus 23 | 2. Etage",
     website: "www.elke-ehninger.de",
-    email: "mail@elke-ehninger.de"
 };
 
 export const jannKaune: ArtistEntry = {
     artist: "Jann Kaune",
     art: ["Ölmalerei"],
     area: "Atelierhaus 23 | 2. Etage",
-    email: "info@kaune-online.de"
 };
 
 export const ulrichMertens: ArtistEntry = {
@@ -563,7 +546,6 @@ export const katharinaBick: ArtistEntry = {
     artist: "Katharina Bick",
     art: ["Malerei", "Zeichnung"],
     area: "Atelierhaus 23 | 1. Etage",
-    email: "katharina.bick@web.de"
 };
 
 export const claudiaEschborn: ArtistEntry = {
@@ -578,7 +560,6 @@ export const stephanieKrengel: ArtistEntry = {
     artist: "Stephanie Krengel",
     art: ["Malerei"],
     area: "Atelierhaus 23 | 1. Etage",
-    email: "skrengel@online.de",
     socialMedia: ["@stephanie_krengel"]
 };
 
@@ -616,7 +597,6 @@ export const carlaBinter: ArtistEntry = {
     ],
     area: "Atelierhaus 23 | Erdgeschoss",
     website: "www.keramik-carla-binter.de",
-    email: "info@keramik-carla-binter.de"
 };
 
 export const melanieCramer: ArtistEntry = {
@@ -632,7 +612,6 @@ export const friederFalk: ArtistEntry = {
     art: ["Zeichnung", "Objekt"],
     area: "Atelierhaus 23 | Erdgeschoss",
     website: "www.friederfalk.de",
-    email: "fcfalk@posteo.de",
     socialMedia: ["@falk_frieder"]
 };
 
@@ -640,7 +619,6 @@ export const sabineHahnNicol: ArtistEntry = {
     artist: "Sabine Hahn-Nicol",
     art: ["Bildhauerei"],
     area: "Atelierhaus 23 | Erdgeschoss",
-    email: "sabine.hahn-nicol@hamburg.de"
 };
 
 export const capoeira: ArtistEntry = {
@@ -663,7 +641,6 @@ export const martinGraf: ArtistEntry = {
     art: ["Druckgrafik", "Bastelbögen", "Heftchen"],
     area: "Atelierhaus 23 | Erdgeschoss | Ateliergemeinschaft",
     website: "www.edition8x8.de",
-    email: "martin.graf@edition8x8.de"
 };
 
 export const miriamElze: ArtistEntry = {
@@ -671,7 +648,6 @@ export const miriamElze: ArtistEntry = {
     art: ["Illustration"],
     area: "Atelierhaus 23 | Erdgeschoss | Ateliergemeinschaft",
     website: "www.miriamelze.de",
-    email: "illustration@miriamelze.de",
     socialMedia: ["@miriamelze_illustration"]
 };
 
@@ -683,7 +659,6 @@ export const stephanieKrengelGalerie23: ArtistEntry = {
     artist: "Stephanie Krengel",
     art: ["Malerei und mehr"],
     area: "Galerie 23 | Kaffeeliebe",
-    email: "skrengel@online.de",
     socialMedia: ["@stephanie_krengel"]
 };
 

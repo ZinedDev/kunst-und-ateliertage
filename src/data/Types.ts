@@ -9,7 +9,6 @@ export interface ArtistEntry {
     art: string[];
     area: string;
 
-    email?: string;
     socialMedia?: string[];
     website?: string;
 }

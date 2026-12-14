@@ -11,7 +11,6 @@ export type ArtistCardEntry = (ArtistEntry | { name: string; location: string; n
     area?: string;
     neighborhood?: string;
     art?: string[];
-    email?: string;
     socialMedia?: string[];
     website?: string;
 };
@@ -27,9 +26,11 @@ export default function ArtistCard({artist}: ArtistCardProps) {
     const name = artist.artist || artist.name || "";
     const location = artist.location || artist.area || "";
     const neighborhood = artist.neighborhood || "";
-    const isCardRevealed = isRevealed;
+    const hasLinks = Boolean(artist.website) || Boolean(artist.socialMedia?.length);
+    const isCardRevealed = hasLinks && isRevealed;
 
     const handleDetailsClick = () => {
+        if (!hasLinks) return;
         setIsRevealed((prev) => !prev);
     };
 
@@ -43,7 +44,7 @@ export default function ArtistCard({artist}: ArtistCardProps) {
             <div
 
                 className={`relative flex flex-col items-start px-4 py-3 bg-white border-2 rounded-xl group text-left w-full h-auto min-h-26 justify-between hover:scale-[1.02] hover:border-stone-400 hover:shadow-lg transition-[transform,border-color,box-shadow] duration-200  ${
-                    isRevealed
+                    isCardRevealed
                         ? "border-elbinsel shadow-lg scale-[1.02]"
                         : "border-zinc-100"
                 }`}
@@ -51,10 +52,14 @@ export default function ArtistCard({artist}: ArtistCardProps) {
                 <button
                     type="button"
                     onClick={handleDetailsClick}
-                    aria-label={isRevealed ? `Details zu ${name} schließen` : `Details zu ${name} öffnen`}
-                    aria-expanded={isRevealed}
-                    aria-controls={detailsId}
-                    className="absolute right-1.5 top-1.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded border border-zinc-800/20 bg-transparent text-zinc cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400/50 focus-visible:ring-offset-1 [-webkit-tap-highlight-color:transparent]"
+                    disabled={!hasLinks}
+                    title={hasLinks ? undefined : "Keine Links vorhanden"}
+                    aria-label={!hasLinks
+                        ? `Keine Links zu ${name} vorhanden`
+                        : isRevealed ? `Links zu ${name} schließen` : `Links zu ${name} öffnen`}
+                    aria-expanded={hasLinks ? isRevealed : undefined}
+                    aria-controls={hasLinks ? detailsId : undefined}
+                    className="absolute right-1.5 top-1.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded border border-zinc-800/20 bg-transparent text-zinc cursor-pointer disabled:cursor-not-allowed disabled:opacity-30 focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400/50 focus-visible:ring-offset-1 [-webkit-tap-highlight-color:transparent]"
                 >
                     {isRevealed ? <X size={14} className="opacity-70"/> : <Menu size={12} className="opacity-70"/>}
                 </button>
@@ -65,6 +70,13 @@ export default function ArtistCard({artist}: ArtistCardProps) {
                               className="border-b mx-3 mb-3 max-w-[calc(100%-2rem)] truncate text-lg font-bold text-zinc-900">
                             {name}
                         </span>
+
+                        {/* Art */}
+                        {artist.art && artist.art.length > 0 && (
+                            <p className="mb-2 text-center text-sm text-tinte-leise">
+                                {artist.art.join(", ")}
+                            </p>
+                        )}
 
                         {/* Artist Location */}
                         <div
