@@ -1,10 +1,11 @@
-// Hinweis auf die Pause 2027. Zum Entfernen diese Datei löschen
-// und <PauseNotice/> in src/pages/Home.tsx herausnehmen.
+// Hinweis auf die Pause 2027, zurzeit der einzige Inhalt der Startseite.
+// Die normale Startseite mit Logo, Datum und Knöpfen steht in Commit 9e6a0ed
+// (src/pages/Home.tsx).
 export default function PauseNotice() {
     return (
         <section
             aria-labelledby="pause-titel"
-            className="mt-10 w-full max-w-2xl rounded-2xl bg-elbinsel-soft px-6 py-7 text-left sm:px-9 sm:py-8"
+            className="w-full max-w-2xl rounded-2xl bg-elbinsel-soft px-6 py-7 text-left sm:px-9 sm:py-8"
         >
             <h2
                 id="pause-titel"

@@ -1,5 +1,7 @@
+import {siteConfig} from "./SiteConfig.ts";
+
 export const navbarItems = [
-    { path: "/programm", label: "Programm" },
+    { path: "/programm", label: `Programm ${siteConfig.year}` },
 ];
 
 export const legalItems = [

@@ -6,7 +6,7 @@ import {siteConfig} from "../../data/SiteConfig.ts";
 import navbarLogo from "../../assets/images/logo-navbar.png";
 
 const linkBase =
-    "relative inline-flex h-10 items-center px-1 text-base font-semibold transition-colors " +
+    "relative inline-flex h-10 items-center whitespace-nowrap px-1 text-base font-semibold transition-colors " +
     "after:absolute after:inset-x-1 after:bottom-1 after:h-[3px] after:rounded-full after:transition-transform after:origin-left";
 
 export default function Navbar() {
@@ -28,7 +28,7 @@ export default function Navbar() {
                     </span>
                 </NavLink>
 
-                <div className="flex items-center gap-4 sm:gap-6">
+                <div className="flex items-center gap-3 sm:gap-6">
                     {navbarItems.map(item => (
                         <NavLink
                             key={item.path}
