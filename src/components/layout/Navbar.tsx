@@ -2,7 +2,6 @@ import {NavLink} from "react-router";
 import {Download} from "lucide-react";
 import {navbarItems} from "../../data/NavData.ts";
 import {flyerData} from "../../data/ProgramData.ts";
-import {siteConfig} from "../../data/SiteConfig.ts";
 import navbarLogo from "../../assets/images/logo-navbar.png";
 
 const linkBase =
@@ -18,13 +17,8 @@ export default function Navbar() {
             >
                 <NavLink to="/" className="flex items-center gap-3 rounded-md" aria-label="Zur Startseite">
                     <img src={navbarLogo} alt="" width={46} height={48} className="h-10 w-auto"/>
-                    <span className="hidden sm:block leading-tight">
-                        <span className="block text-[15px] font-bold [font-variation-settings:'opsz'_24]">
-                            Kunst- und Ateliertage
-                        </span>
-                        <span className="block text-sm text-tinte-leise">
-                            {siteConfig.dateLabel}
-                        </span>
+                    <span className="hidden sm:block text-[15px] font-bold leading-tight [font-variation-settings:'opsz'_24]">
+                        Kunst- und Ateliertage
                     </span>
                 </NavLink>
 

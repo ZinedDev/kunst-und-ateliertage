@@ -14,8 +14,9 @@ export default function Footer() {
             <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
                 <div>
                     <p className="font-bold">Elbinsel Kunst- und Ateliertage</p>
-                    <p className="mt-1 max-w-sm text-sm leading-6 text-tinte-leise">
-                        Ehrenamtlich organisiert von der PR-AG des Atelierhaus 23,
+                    <p className="mt-1 max-w-sm text-sm leading-6 text-tinte-leise md:max-w-none">
+                        Ehrenamtlich organisiert von der <span className="whitespace-nowrap">PR-AG</span> des Atelierhaus&nbsp;23,{" "}
+                        <br className="hidden md:inline"/>
                         Am Veringhof 23a, 21107 Hamburg.
                     </p>
                 </div>
