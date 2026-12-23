@@ -7,7 +7,7 @@ export default function Home() {
     usePageMeta({path: "/"});
 
     return (
-        <PageTransition>
+        <PageTransition centered>
             <section className="flex w-full max-w-3xl flex-col items-center pt-12 sm:pt-20 sm:pb-4">
                 <h1 className="sr-only">{siteTitle}</h1>
                 <PauseNotice/>

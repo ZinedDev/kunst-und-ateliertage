@@ -3,9 +3,11 @@ import type {ReactNode} from "react";
 
 type PageTransitionProps = {
     children: ReactNode;
+    // Inhalt senkrecht mittig setzen, wenn die Seite kürzer als der Bildschirm ist
+    centered?: boolean;
 };
 
-export default function PageTransition({children}: PageTransitionProps) {
+export default function PageTransition({children, centered = false}: PageTransitionProps) {
     return (
         <motion.div
             initial={{opacity: 0, y: 16}}
@@ -15,7 +17,7 @@ export default function PageTransition({children}: PageTransitionProps) {
                 duration: 0.4,
                 ease: "easeInOut"
             }}
-            className="w-full flex flex-col items-center"
+            className={`w-full flex flex-col items-center ${centered ? "my-auto" : ""}`}
         >
             {children}
         </motion.div>
