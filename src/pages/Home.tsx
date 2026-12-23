@@ -2,6 +2,7 @@ import {Link} from "react-router";
 import {motion} from "motion/react";
 import {Download} from "lucide-react";
 import PageTransition from "../components/layout/PageTransitions.tsx";
+import PauseNotice from "../components/sub/PauseNotice.tsx";
 import {flyerData} from "../data/ProgramData.ts";
 import {siteConfig, siteTitle} from "../data/SiteConfig.ts";
 import {usePageMeta} from "../hooks/usePageMeta.ts";
@@ -25,6 +26,8 @@ export default function Home() {
                     fetchPriority="high"
                     className="w-full max-w-[560px] h-auto"
                 />
+
+                <PauseNotice/>
 
                 <p className="mt-10 text-2xl font-semibold sm:text-3xl [font-variation-settings:'opsz'_48]">
                     {siteConfig.dateLabel}
